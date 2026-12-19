@@ -1,0 +1,12 @@
+# Render Blueprint: one-click deploy of SolarSaaf AI (free plan)
+services:
+  - type: web
+    name: solarsaaf-ai
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/health
+    envVars:
+      - key: SOLARSAAF_ENGINE
+        value: auto
+      - key: ANTHROPIC_API_KEY   # optional: leave empty to use the offline agent
+        sync: false
